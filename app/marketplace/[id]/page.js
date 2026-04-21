@@ -24,12 +24,12 @@ export default function PsychologistProfile({ params }) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-6 py-8 grid gap-6 lg:grid-cols-[1fr_360px]">
+      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 grid gap-5 lg:grid-cols-[1fr_360px]">
         <div>
           <div className="card">
             <div className="flex flex-col gap-5 sm:flex-row">
-              <img src={p.avatar} alt={p.name} className="h-32 w-32 rounded-2xl object-cover" />
-              <div className="flex-1">
+              <img src={p.avatar} alt={p.name} className="h-24 w-24 sm:h-32 sm:w-32 rounded-2xl object-cover" />
+              <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <h1 className="text-2xl font-extrabold text-ink">{p.name}</h1>
                   <span className="chip"><Icon name="verified" className="text-[14px]" /> CFP verificado</span>

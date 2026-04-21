@@ -19,14 +19,14 @@ export default function Agenda() {
     <>
       <TopBar title="Agenda" subtitle="Gerencie suas sessões e horários."
         actions={
-          <div className="flex items-center gap-2">
-            <button className="btn-ghost"><Icon name="sync" /> Google Cal</button>
-            <button className="btn-primary"><Icon name="add" /> Nova sessão</button>
-          </div>
+          <>
+            <button className="btn-ghost hidden md:inline-flex"><Icon name="sync" /> Google Cal</button>
+            <button className="btn-primary"><Icon name="add" /><span className="hidden sm:inline"> Nova sessão</span></button>
+          </>
         }
       />
 
-      <div className="p-6 space-y-6">
+      <div className="p-4 sm:p-6 space-y-5 sm:space-y-6">
         <div className="card">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">

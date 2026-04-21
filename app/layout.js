@@ -3,6 +3,14 @@ import './globals.css';
 export const metadata = {
   title: 'PsiHub — Plataforma para Psicólogos',
   description: 'Marketplace, gestão clínica, IA no WhatsApp, cursos, pagamentos e marketing em um só lugar.',
+  icons: { icon: '/logo.png', apple: '/logo.png' },
+};
+
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  themeColor: '#6b46c1',
 };
 
 export default function RootLayout({ children }) {

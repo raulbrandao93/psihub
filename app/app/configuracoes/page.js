@@ -15,7 +15,7 @@ export default function Configuracoes() {
   return (
     <>
       <TopBar title="Configurações" subtitle="Tudo sobre sua conta e integrações." />
-      <div className="p-6 grid gap-6 lg:grid-cols-[280px_1fr]">
+      <div className="p-4 sm:p-6 grid gap-5 lg:grid-cols-[280px_1fr]">
         <aside className="card h-max p-2">
           {sections.map((s,i) => (
             <button key={s.k} className={`sidebar-link w-full text-left ${i===0?'active':''}`}>

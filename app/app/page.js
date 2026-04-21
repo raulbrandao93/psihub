@@ -15,14 +15,14 @@ export default function Dashboard() {
         title={`Bom dia, ${currentUser.firstName} ✨`}
         subtitle="Aqui está um resumo da sua clínica hoje."
         actions={
-          <Link href="/app/agenda" className="btn-primary hidden sm:inline-flex">
-            <Icon name="add" className="text-[18px]" /> Nova sessão
+          <Link href="/app/agenda" className="btn-primary">
+            <Icon name="add" className="text-[18px]" /> <span className="hidden sm:inline">Nova sessão</span>
           </Link>
         }
       />
 
-      <div className="p-6 space-y-6">
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="p-4 sm:p-6 space-y-5 sm:space-y-6">
+        <div className="grid gap-3 sm:gap-4 grid-cols-2 xl:grid-cols-4">
           {[
             { i:'payments', t:'Receita do mês', v: formatCurrency(19250), d:'+14,6% vs. mar', color:'brand' },
             { i:'event_available', t:'Sessões agendadas', v:'84', d:'12 esta semana', color:'brand' },
@@ -36,8 +36,8 @@ export default function Dashboard() {
                 </div>
                 <span className="text-xs font-semibold text-ink-soft">{k.d}</span>
               </div>
-              <div className="mt-3 text-2xl font-extrabold text-ink">{k.v}</div>
-              <div className="text-sm text-ink-muted">{k.t}</div>
+              <div className="mt-3 text-xl sm:text-2xl font-extrabold text-ink">{k.v}</div>
+              <div className="text-xs sm:text-sm text-ink-muted">{k.t}</div>
             </div>
           ))}
         </div>

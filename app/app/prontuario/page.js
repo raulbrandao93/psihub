@@ -23,13 +23,13 @@ export default function Prontuario() {
     <>
       <TopBar title="Prontuário SOAP" subtitle="Sessão nova · Elena Richardson · 21/04/2026 19:00"
         actions={
-          <div className="flex items-center gap-2">
-            <button className="btn-ghost"><Icon name="save" /> Rascunho</button>
-            <button className="btn-primary"><Icon name="lock" /> Assinar e travar</button>
-          </div>
+          <>
+            <button className="btn-ghost hidden md:inline-flex"><Icon name="save" /> Rascunho</button>
+            <button className="btn-primary"><Icon name="lock" /><span className="hidden sm:inline"> Assinar</span></button>
+          </>
         }
       />
-      <div className="p-6 grid gap-6 lg:grid-cols-[1fr_320px]">
+      <div className="p-4 sm:p-6 grid gap-5 lg:grid-cols-[1fr_320px]">
         <div className="space-y-5">
           <div className="card">
             <div className="flex flex-wrap items-center gap-3">
@@ -43,9 +43,12 @@ export default function Prontuario() {
                 <Icon name="schedule" className="text-ink-muted" />
                 <input type="datetime-local" defaultValue="2026-04-21T19:00" className="rounded-full border border-surface-top bg-white px-3 py-1.5 text-xs font-semibold" />
               </div>
-              <div className="flex gap-1 rounded-full bg-surface-mid p-1 text-xs font-semibold text-ink-muted ml-auto">
+              <div className="flex gap-1 rounded-full bg-surface-mid p-1 text-xs font-semibold text-ink-muted sm:ml-auto overflow-x-auto scrollbar-thin max-w-full">
                 {sections.map(s => (
-                  <button key={s.k} onClick={()=>setActive(s.k)} className={`rounded-full px-3 py-1 ${active===s.k ? 'bg-white text-brand-700 shadow-card' : ''}`}>{s.k} · {s.name}</button>
+                  <button key={s.k} onClick={()=>setActive(s.k)} className={`shrink-0 rounded-full px-3 py-1 ${active===s.k ? 'bg-white text-brand-700 shadow-card' : ''}`}>
+                    <span className="sm:hidden">{s.k}</span>
+                    <span className="hidden sm:inline">{s.k} · {s.name}</span>
+                  </button>
                 ))}
               </div>
             </div>

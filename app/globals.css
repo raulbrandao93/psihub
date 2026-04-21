@@ -57,3 +57,14 @@ html, body {
 
 .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
 .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbc3d5; border-radius: 999px; }
+
+/* Better defaults on small screens */
+@media (max-width: 640px) {
+  .card { padding: 1rem; }
+  .btn-primary, .btn-secondary, .btn-peach { padding-left: 1rem; padding-right: 1rem; }
+}
+
+/* Prevent iOS input zoom */
+@supports (-webkit-touch-callout: none) {
+  input, textarea, select { font-size: 16px; }
+}

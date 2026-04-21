@@ -1,3 +1,5 @@
+'use client';
+import { useState } from 'react';
 import TopBar from '@/components/TopBar';
 import Icon from '@/components/Icon';
 import { messages } from '@/lib/mock';
@@ -10,13 +12,24 @@ const thread = [
 ];
 
 export default function WhatsApp() {
+  const [mobileView, setMobileView] = useState('chat'); // 'list' | 'chat' | 'info'
   return (
     <>
-      <TopBar title="WhatsApp IA" subtitle="Sua assistente 24/7 para agendamentos, cobranças e triagem."
-        actions={<button className="btn-primary"><Icon name="bolt" /> Testar fluxo</button>}
+      <TopBar title="WhatsApp IA" subtitle="Sua assistente 24/7 para agendamentos e triagem."
+        actions={<button className="btn-primary"><Icon name="bolt" className="text-[18px]" /><span className="hidden sm:inline"> Testar</span></button>}
       />
-      <div className="p-6 grid gap-6 lg:grid-cols-[300px_1fr_320px]">
-        <aside className="card overflow-hidden p-0">
+
+      <div className="md:hidden sticky top-[57px] z-10 flex border-b border-surface-top bg-white text-xs font-semibold">
+        {[['list','inbox','Conversas'],['chat','chat','Chat'],['info','info','Info']].map(([k,i,l]) => (
+          <button key={k} onClick={()=>setMobileView(k)}
+            className={`flex flex-1 items-center justify-center gap-1.5 py-3 transition ${mobileView===k?'text-brand-700 border-b-2 border-brand-600':'text-ink-soft'}`}>
+            <Icon name={i} className="text-[18px]" /> {l}
+          </button>
+        ))}
+      </div>
+
+      <div className="p-3 sm:p-6 grid gap-4 md:grid-cols-[280px_1fr] lg:grid-cols-[280px_1fr_300px]">
+        <aside className={`card overflow-hidden p-0 ${mobileView==='list'?'':'hidden md:block'}`}>
           <div className="flex items-center gap-2 border-b border-surface-top p-3">
             <div className="flex flex-1 items-center gap-2 rounded-full bg-surface-low px-3 py-1.5">
               <Icon name="search" className="text-ink-soft" />
@@ -25,7 +38,7 @@ export default function WhatsApp() {
           </div>
           <ul className="divide-y divide-surface-top max-h-[70vh] overflow-y-auto scrollbar-thin">
             {messages.map((m,i) => (
-              <li key={m.id} className={`flex gap-3 p-3 cursor-pointer ${i===0?'bg-brand-50':''} hover:bg-surface-low`}>
+              <li key={m.id} onClick={()=>setMobileView('chat')} className={`flex gap-3 p-3 cursor-pointer ${i===0?'bg-brand-50':''} hover:bg-surface-low`}>
                 <div className="h-10 w-10 shrink-0 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center text-xs font-bold">
                   {m.from.split(' ').map(s=>s[0]).join('').slice(0,2)}
                 </div>
@@ -39,24 +52,24 @@ export default function WhatsApp() {
           </ul>
         </aside>
 
-        <section className="card flex flex-col p-0 overflow-hidden">
-          <div className="flex items-center gap-3 border-b border-surface-top p-4">
+        <section className={`card flex flex-col p-0 overflow-hidden ${mobileView==='chat'?'':'hidden md:flex'}`} style={{minHeight:'70vh'}}>
+          <div className="flex items-center gap-3 border-b border-surface-top p-3 sm:p-4">
+            <button onClick={()=>setMobileView('list')} className="rounded-full p-1.5 hover:bg-surface-low md:hidden" aria-label="Voltar">
+              <Icon name="arrow_back" />
+            </button>
             <div className="h-10 w-10 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center text-xs font-bold">ER</div>
-            <div className="flex-1">
-              <div className="text-sm font-semibold">Elena Richardson</div>
+            <div className="flex-1 min-w-0">
+              <div className="truncate text-sm font-semibold">Elena Richardson</div>
               <div className="text-xs text-ink-soft"><Icon name="circle" className="text-[8px] text-emerald-500 align-middle" /> online · IA ativa</div>
             </div>
-            <div className="flex gap-1.5">
-              <button className="rounded-full p-2 hover:bg-surface-low"><Icon name="person" /></button>
-              <button className="rounded-full p-2 hover:bg-surface-low"><Icon name="event" /></button>
-              <button className="rounded-full p-2 hover:bg-surface-low"><Icon name="more_vert" /></button>
-            </div>
+            <button onClick={()=>setMobileView('info')} className="rounded-full p-2 hover:bg-surface-low lg:hidden" aria-label="Info"><Icon name="info" /></button>
+            <button className="hidden sm:block rounded-full p-2 hover:bg-surface-low"><Icon name="videocam" /></button>
           </div>
 
-          <div className="flex-1 space-y-3 overflow-y-auto bg-surface-low/60 p-4">
+          <div className="flex-1 space-y-3 overflow-y-auto bg-surface-low/60 p-3 sm:p-4">
             {thread.map((t,i) => (
               <div key={i} className={`flex ${t.ai || t.from==='IA' ? 'justify-start' : 'justify-end'}`}>
-                <div className={`max-w-[75%] rounded-2xl px-4 py-2.5 text-sm shadow-card ${t.ai ? 'bg-brand-600 text-white' : 'bg-white'}`}>
+                <div className={`max-w-[85%] sm:max-w-[75%] rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5 text-sm shadow-card ${t.ai ? 'bg-brand-600 text-white' : 'bg-white'}`}>
                   <div className="flex items-center gap-1 text-[11px] font-semibold opacity-80">
                     {t.ai && <><Icon name="auto_awesome" className="text-[13px]" /> Assistente IA</>} {!t.ai && t.from}
                   </div>
@@ -67,17 +80,17 @@ export default function WhatsApp() {
             ))}
           </div>
 
-          <div className="border-t border-surface-top bg-white p-3">
-            <div className="flex items-center gap-2 rounded-full border border-surface-top bg-surface-low px-3 py-1.5">
-              <button className="rounded-full p-1 hover:bg-surface-mid"><Icon name="attach_file" className="text-[18px]" /></button>
-              <input placeholder="Escreva ou deixe a IA responder…" className="flex-1 bg-transparent text-sm focus:outline-none" />
-              <button className="btn-ghost text-xs"><Icon name="auto_awesome" /> IA</button>
-              <button className="rounded-full bg-brand-600 p-2 text-white hover:bg-brand-700"><Icon name="send" className="text-[18px]" /></button>
+          <div className="border-t border-surface-top bg-white p-2 sm:p-3">
+            <div className="flex items-center gap-2 rounded-full border border-surface-top bg-surface-low px-2 py-1 sm:px-3 sm:py-1.5">
+              <button className="rounded-full p-1 hover:bg-surface-mid shrink-0"><Icon name="attach_file" className="text-[18px]" /></button>
+              <input placeholder="Escreva ou deixe a IA responder…" className="flex-1 min-w-0 bg-transparent text-sm focus:outline-none" />
+              <button className="btn-ghost text-xs hidden sm:inline-flex"><Icon name="auto_awesome" /> IA</button>
+              <button className="rounded-full bg-brand-600 p-2 text-white hover:bg-brand-700 shrink-0"><Icon name="send" className="text-[18px]" /></button>
             </div>
           </div>
         </section>
 
-        <aside className="space-y-5">
+        <aside className={`space-y-4 ${mobileView==='info'?'':'hidden lg:block'}`}>
           <div className="card">
             <h3 className="text-sm font-bold">Status da IA</h3>
             <div className="mt-3 space-y-2 text-sm">

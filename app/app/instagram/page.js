@@ -14,14 +14,14 @@ export default function InstagramPage() {
     <>
       <TopBar title="Instagram" subtitle="Gerencie conteúdo, agendamentos e insights do seu perfil."
         actions={
-          <div className="flex items-center gap-2">
-            <Link href="/app/criativos" className="btn-secondary"><Icon name="auto_awesome" /> Criar post IA</Link>
-            <Link href="/app/biblioteca" className="btn-primary"><Icon name="schedule_send" /> Agendar</Link>
-          </div>
+          <>
+            <Link href="/app/criativos" className="btn-secondary hidden md:inline-flex"><Icon name="auto_awesome" /> Criar post IA</Link>
+            <Link href="/app/biblioteca" className="btn-primary"><Icon name="schedule_send" /><span className="hidden sm:inline"> Agendar</span></Link>
+          </>
         }
       />
-      <div className="p-6 space-y-6">
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="p-4 sm:p-6 space-y-5 sm:space-y-6">
+        <div className="grid gap-3 sm:gap-4 grid-cols-2 xl:grid-cols-4">
           {[
             { t:'Seguidores', v:'8.420', d:'+12% mês', i:'group' },
             { t:'Alcance 30d', v:'94.1k', d:'+23%', i:'visibility' },
@@ -30,7 +30,7 @@ export default function InstagramPage() {
           ].map(k => (
             <div key={k.t} className="stat-card">
               <div className="flex items-center gap-2 text-ink-muted"><Icon name={k.i} className="text-[20px] text-brand-600" /> <span className="text-sm font-semibold">{k.t}</span></div>
-              <div className="mt-2 text-2xl font-extrabold">{k.v}</div>
+              <div className="mt-2 text-xl sm:text-2xl font-extrabold">{k.v}</div>
               <div className="text-xs text-ink-soft">{k.d}</div>
             </div>
           ))}
@@ -86,22 +86,24 @@ export default function InstagramPage() {
 
         <div className="card">
           <h2 className="text-base font-bold">Insights dos posts</h2>
-          <table className="mt-4 w-full text-sm">
-            <thead className="text-left text-[11px] uppercase tracking-wider text-ink-soft">
-              <tr><th className="py-2">Post</th><th>Legenda</th><th>Curtidas</th><th>Comentários</th><th>Alcance</th></tr>
-            </thead>
-            <tbody className="divide-y divide-surface-top">
-              {instagramPosts.map(p => (
-                <tr key={p.id} className="hover:bg-surface-low">
-                  <td className="py-2"><img src={p.cover} alt="" className="h-10 w-10 rounded-lg object-cover" /></td>
-                  <td className="pr-4 text-ink-muted">{p.caption}</td>
-                  <td className="font-semibold">{p.likes}</td>
-                  <td className="font-semibold">{p.comments}</td>
-                  <td className="font-semibold">{p.reach.toLocaleString('pt-BR')}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="mt-4 overflow-x-auto scrollbar-thin">
+            <table className="w-full min-w-[600px] text-sm">
+              <thead className="text-left text-[11px] uppercase tracking-wider text-ink-soft">
+                <tr><th className="py-2">Post</th><th>Legenda</th><th>Curtidas</th><th>Comentários</th><th>Alcance</th></tr>
+              </thead>
+              <tbody className="divide-y divide-surface-top">
+                {instagramPosts.map(p => (
+                  <tr key={p.id} className="hover:bg-surface-low">
+                    <td className="py-2"><img src={p.cover} alt="" className="h-10 w-10 rounded-lg object-cover" /></td>
+                    <td className="pr-4 text-ink-muted">{p.caption}</td>
+                    <td className="font-semibold">{p.likes}</td>
+                    <td className="font-semibold">{p.comments}</td>
+                    <td className="font-semibold">{p.reach.toLocaleString('pt-BR')}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </>

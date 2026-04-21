@@ -6,7 +6,7 @@ export default function Publicar() {
   return (
     <>
       <TopBar title="Publicar site" subtitle="Domínio, SEO e compartilhamento." />
-      <div className="p-6 grid gap-6 lg:grid-cols-[1fr_340px]">
+      <div className="p-4 sm:p-6 grid gap-5 lg:grid-cols-[1fr_340px]">
         <div className="space-y-5">
           <div className="card">
             <h2 className="text-base font-bold">Domínio</h2>

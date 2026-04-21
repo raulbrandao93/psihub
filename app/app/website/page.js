@@ -12,13 +12,13 @@ export default function Website() {
     <>
       <TopBar title="Website builder" subtitle="Sua página profissional publicada em minutos."
         actions={
-          <div className="flex items-center gap-2">
-            <button className="btn-ghost"><Icon name="visibility" /> Preview</button>
-            <Link href="/app/website/publicar" className="btn-primary"><Icon name="rocket_launch" /> Publicar</Link>
-          </div>
+          <>
+            <button className="btn-ghost hidden md:inline-flex"><Icon name="visibility" /> Preview</button>
+            <Link href="/app/website/publicar" className="btn-primary"><Icon name="rocket_launch" /><span className="hidden sm:inline"> Publicar</span></Link>
+          </>
         }
       />
-      <div className="p-6 grid gap-6 lg:grid-cols-[300px_1fr]">
+      <div className="p-4 sm:p-6 grid gap-5 lg:grid-cols-[300px_1fr]">
         <aside className="space-y-5">
           <div className="card">
             <h3 className="text-sm font-bold">Blocos</h3>

@@ -25,7 +25,7 @@ export default function Criativos() {
   return (
     <>
       <TopBar title="Criativos IA" subtitle="Gere posts, reels, stories e carrosséis em segundos." />
-      <div className="p-6 grid gap-6 lg:grid-cols-[360px_1fr]">
+      <div className="p-4 sm:p-6 grid gap-5 lg:grid-cols-[360px_1fr]">
         <div className="space-y-5">
           <div className="card">
             <h3 className="text-sm font-bold">Formato</h3>

@@ -9,7 +9,7 @@ export default function Cursos() {
   return (
     <>
       <TopBar title="Cursos" subtitle="Capacite-se continuamente com os melhores instrutores." />
-      <div className="p-6 space-y-6">
+      <div className="p-4 sm:p-6 space-y-5 sm:space-y-6">
         <div className="rounded-3xl bg-gradient-to-br from-brand-700 via-brand-600 to-brand-400 p-6 text-white shadow-soft">
           <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
             <div>

@@ -14,13 +14,13 @@ export default function PatientProfile({ params }) {
     <>
       <TopBar title={p.name} subtitle={`Desde ${p.since} · ${p.sessions} sessões`}
         actions={
-          <div className="flex items-center gap-2">
-            <Link href="/app/prontuario" className="btn-secondary"><Icon name="edit_note" /> Novo SOAP</Link>
-            <button className="btn-primary"><Icon name="event" /> Agendar</button>
-          </div>
+          <>
+            <Link href="/app/prontuario" className="btn-secondary hidden md:inline-flex"><Icon name="edit_note" /> Novo SOAP</Link>
+            <button className="btn-primary"><Icon name="event" /><span className="hidden sm:inline"> Agendar</span></button>
+          </>
         }
       />
-      <div className="p-6 grid gap-6 lg:grid-cols-[1fr_320px]">
+      <div className="p-4 sm:p-6 grid gap-5 lg:grid-cols-[1fr_320px]">
         <div className="space-y-5">
           <div className="card">
             <h2 className="text-base font-bold text-ink">Histórico clínico</h2>

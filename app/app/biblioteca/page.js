@@ -16,9 +16,9 @@ export default function Biblioteca() {
   return (
     <>
       <TopBar title="Biblioteca & Agendamento" subtitle="Todo o seu conteúdo, em um só lugar."
-        actions={<button className="btn-primary"><Icon name="add" /> Novo conteúdo</button>}
+        actions={<button className="btn-primary"><Icon name="add" /><span className="hidden sm:inline"> Novo conteúdo</span></button>}
       />
-      <div className="p-6 space-y-6">
+      <div className="p-4 sm:p-6 space-y-5 sm:space-y-6">
         <div className="card">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold">Semana 17 · Abril 2026</h2>
@@ -27,9 +27,9 @@ export default function Biblioteca() {
               <button className="rounded-full p-2 hover:bg-surface-low"><Icon name="chevron_right" /></button>
             </div>
           </div>
-          <div className="mt-4 grid grid-cols-7 gap-2">
+          <div className="mt-4 grid grid-cols-7 gap-1.5 sm:gap-2 overflow-x-auto">
             {calendar.map((d,i) => (
-              <div key={d.day} className="min-h-[140px] rounded-xl border border-surface-top bg-surface-low p-2">
+              <div key={d.day} className="min-w-[90px] sm:min-w-0 min-h-[120px] sm:min-h-[140px] rounded-xl border border-surface-top bg-surface-low p-1.5 sm:p-2">
                 <div className="text-xs font-bold text-ink-soft">{['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'][i]}</div>
                 <div className="text-xl font-extrabold text-ink">{d.day}</div>
                 <div className="mt-2 space-y-1">

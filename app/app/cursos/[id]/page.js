@@ -26,7 +26,7 @@ export default function CourseDetail({ params }) {
   return (
     <>
       <TopBar title={c.title} subtitle={`${c.tutor} · ${c.duration} · ${c.students} alunos`} />
-      <div className="p-6 grid gap-6 lg:grid-cols-[1fr_340px]">
+      <div className="p-4 sm:p-6 grid gap-5 lg:grid-cols-[1fr_340px]">
         <div className="space-y-5">
           <div className="card overflow-hidden p-0">
             <div className="aspect-video w-full bg-gradient-to-br from-brand-600 to-brand-400 flex items-center justify-center">
